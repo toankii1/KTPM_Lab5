@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  redis_cache:
+    image: redis:alpine
+    container_name: limited_redis
+    ports:
+      - "6379:6379"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50' # Tối đa chỉ được dùng 50% của 1 core CPU
+          memory: 256M # Tối đa chỉ được dùng 256MB RAM
+        reservations:
+          cpus: '0.10' # Đảm bảo luôn có ít nhất 10% CPU
+          memory: 128M # Đảm bảo luôn có ít nhất 128MB RAM

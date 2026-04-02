@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  container_a:
+    image: alpine
+    container_name: app_a
+    command: sleep infinity # Lệnh này giữ container chạy liên tục
+    networks:
+      - my_private_network
+
+  container_b:
+    image: alpine
+    container_name: app_b
+    command: sleep infinity
+    networks:
+      - my_private_network
+
+networks:
+  my_private_network:
+    driver: bridge # Tạo một mạng bridge riêng biệt
